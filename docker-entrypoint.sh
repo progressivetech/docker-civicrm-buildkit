@@ -9,10 +9,12 @@ if [ "$1" = 'runsvdir' ]; then
     printf "Initializing civicrm-buildkit.\n"
     cd /var/www/civicrm && \
       git clone https://github.com/civicrm/civicrm-buildkit.git
+  fi
 
-    # This can be run over and over again - it will pull in any new dependencies. We only
-    # run once here.
-    cd /var/www/civicrm/civicrm-buildkit && ./bin/civi-download-tools --full
+  # This can be run over and over again - it will pull in any new dependencies. We only
+  # run once here.
+  if [ ! -d /var/www/civicrm/civicrm-buildkit/vendor ]; then
+    cd /var/www/civicrm/civicrm-buildkit && ./bin/civi-download-tools
   fi
 
   if grep 'ROOTREPLACEPASSWORD' /usr/local/sbin/civicrm-buildkit-setup > /dev/null; then
