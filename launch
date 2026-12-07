@@ -14,9 +14,9 @@ if ! echo "$groups" | grep -P "\\bdocker\\b" >/dev/null; then
 fi
 
 # Ensure the base image is created.
-if ! docker images | grep ^my-bullseye >/dev/null; then
+if ! docker images | grep ^my-bookworm >/dev/null; then
   # You have to create the base image as root. No automation here.
-  printf "Follow directions in README to build base my-bullseye image\n"
+  printf "Follow directions in README to build base my-bookworm image\n"
   exit 1
 fi
 
