@@ -1,7 +1,7 @@
 # CiviCRM Buildkit Docker Image #
 
 ## Summary ##
-Builds a completely self-contained container that runs [CiviCRM Buildkit](https://github.com/civicrm/civicrm-buildkit) via MySQL, Apache, PHP and SSH in a Debian Stretch container. It manages services using runit.
+Builds a completely self-contained container that runs [CiviCRM Buildkit](https://github.com/civicrm/civicrm-buildkit) via MySQL, Apache, PHP and SSH in a Debian Bookworm container. It manages services using runit.
 
 The civicrm-buildkit directory is available on the host and in the container.
 
@@ -13,19 +13,19 @@ Instead, create your own base image by running these commands AS ROOT (adjust th
 ```
 temp=$(mktemp -d)
 apt-get install debootstrap
-export LC_ALL=C && debootstrap --variant=minbase --include=apt-utils,less,iputils-ping,iproute2,vim,locales,libterm-readline-gnu-perl,dnsutils,procps bullseye "$temp" http://http.us.debian.org/debian/
+export LC_ALL=C && debootstrap --variant=minbase --include=apt-utils,less,iputils-ping,iproute2,vim,locales,libterm-readline-gnu-perl,dnsutils,procps bookworm "$temp" http://deb.debian.org/debian/
 
 echo "America/New_York" > "$temp/etc/timezone"
 chroot "$temp" /usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata
-echo "deb http://security.debian.org/ bullseye-security main" > "$temp/etc/apt/sources.list.d/security.list"
-echo "deb http://ftp.us.debian.org/debian/ bullseye-updates main" > "$temp/etc/apt/sources.list.d/update.list"
+echo "deb http://security.debian.org/debian-security bookworm-security main" > "$temp/etc/apt/sources.list.d/security.list"
+echo "deb http://deb.debian.org/debian/ bookworm-updates main" > "$temp/etc/apt/sources.list.d/update.list"
 echo "Upgrading"
 chroot "$temp" apt-get update
 chroot "$temp" apt-get -y dist-upgrade
 # Make all servers America/New_York
 
 echo "Importing into docker"
-cd "$temp" && tar -c . | docker import - my-bullseye
+cd "$temp" && tar -c . | docker import - my-bookworm
 cd
 echo "Removing temp directory"
 rm -rf "$temp"

@@ -1,4 +1,4 @@
-FROM my-bullseye:latest
+FROM my-bookworm:latest
 MAINTAINER Jamie McClelland <jamie@progressivetech.org>
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -15,6 +15,7 @@ RUN apt-get update && \
   acl \
   wget \
   unzip \
+  zip \
   sudo \
   vim \
   apache2 \
@@ -22,9 +23,15 @@ RUN apt-get update && \
   gnupg \
   rake \
   bsdmainutils \
-  php-simplexml \
+  php-xml \
   php-curl \
   php-mysql \
+  php-mbstring \
+  php-intl \
+  php-zip \
+  php-gd \
+  php-bcmath \
+  php-soap \
   curl
 
 # Avoid Apache complaint about server name
